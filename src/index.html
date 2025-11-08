@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Manager - Gestión de Proyectos</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config - Bauhaus Retrofuturism -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Primary colors (for buttons, links, etc.)
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        // Bauhaus Primary Colors
+                        bauhaus: {
+                            red: '#E63946',
+                            blue: '#457B9D',
+                            yellow: '#F1C40F',
+                            black: '#1D1D1F',
+                            white: '#F8F9FA',
+                            gray: '#E8E8ED',
+                            darkgray: '#6E6E73',
+                        },
+                        // Apple-style grays
+                        apple: {
+                            50: '#FAFAFA',
+                            100: '#F5F5F7',
+                            200: '#E8E8ED',
+                            300: '#D2D2D7',
+                            400: '#AEAEB2',
+                            500: '#86868B',
+                            600: '#6E6E73',
+                            700: '#515154',
+                            800: '#1D1D1F',
+                            900: '#000000',
+                        },
+                    },
+                    fontFamily: {
+                        'bauhaus': ['Futura', 'Century Gothic', 'Arial', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts - Geometric Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background: linear-gradient(135deg, #F8F9FA 0%, #E8E8ED 100%);
+            letter-spacing: -0.011em;
+        }
+
+        /* Bauhaus Geometric Elements */
+        .bauhaus-circle {
+            border-radius: 50%;
+        }
+
+        .bauhaus-triangle {
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        .bauhaus-square {
+            border-radius: 0;
+        }
+
+        /* Retro Grid Background */
+        .retro-grid {
+            background-image:
+                linear-gradient(rgba(69, 123, 157, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(69, 123, 157, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Geometric Accent Lines */
+        .accent-line-red {
+            border-left: 4px solid #E63946;
+        }
+
+        .accent-line-blue {
+            border-left: 4px solid #457B9D;
+        }
+
+        .accent-line-yellow {
+            border-left: 4px solid #F1C40F;
+        }
+
+        /* Apple-style Blur */
+        .apple-blur {
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            background-color: rgba(248, 249, 250, 0.72);
+        }
+
+        /* Bauhaus Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', 'Work Sans', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        /* Geometric Shadows */
+        .bauhaus-shadow {
+            box-shadow:
+                8px 8px 0px rgba(69, 123, 157, 0.15),
+                16px 16px 0px rgba(230, 57, 70, 0.08);
+        }
+
+        .bauhaus-shadow-sm {
+            box-shadow: 4px 4px 0px rgba(69, 123, 157, 0.2);
+        }
+
+        /* Smooth Transitions */
+        * {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Custom Scrollbar - Apple Style */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F5F5F7;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D2D2D7;
+            border-radius: 6px;
+            border: 2px solid #F5F5F7;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #86868B;
+        }
+    </style>
+</head>
+<body class="text-apple-800 retro-grid">
+
+    <!-- Navbar - Bauhaus Style -->
+    <nav id="navbar" class="apple-blur border-b-2 border-apple-200 hidden sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-4">
+                    <!-- Bauhaus Geometric Logo -->
+                    <div class="flex items-center gap-3">
+                        <div class="relative w-10 h-10">
+                            <div class="absolute inset-0 bg-bauhaus-red bauhaus-circle"></div>
+                            <div class="absolute inset-0 bg-bauhaus-blue bauhaus-circle" style="clip-path: polygon(50% 0%, 100% 100%, 0% 100%);"></div>
+                        </div>
+                        <h1 class="text-2xl font-black text-apple-900 tracking-tight">PROJECT<span class="text-bauhaus-red">.</span>STUDIO</h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-2 h-2 bg-bauhaus-yellow bauhaus-circle"></div>
+                        <span id="user-email" class="text-sm font-medium text-apple-600"></span>
+                    </div>
+                    <button id="logout-btn" class="px-6 py-2.5 text-sm font-semibold text-white bg-apple-900 hover:bg-apple-800 bauhaus-square relative overflow-hidden group">
+                        <span class="relative z-10">Cerrar Sesión</span>
+                        <div class="absolute inset-0 bg-bauhaus-red transform translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div id="app-container">
+
+        <!-- Auth View (Login/Register) -->
+        <div id="auth-view" class="min-h-screen flex items-center justify-center px-4">
+            <div class="max-w-md w-full">
+                <!-- Login Form -->
+                <div id="login-container" class="bg-white rounded-lg shadow-xl p-8">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-gray-900">Iniciar Sesión</h2>
+                        <p class="text-gray-600 mt-2">Gestiona tus proyectos de manera eficiente</p>
+                    </div>
+
+                    <form id="login-form" class="space-y-6">
+                        <div>
+                            <label for="login-email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input
+                                type="email"
+                                id="login-email"
+                                name="email"
+                                required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                                placeholder="tu@email.com"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="login-password" class="block text-sm font-medium text-gray-700 mb-2">Contraseña</label>
+                            <input
+                                type="password"
+                                id="login-password"
+                                name="password"
+                                required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                                placeholder="••••••••"
+                            >
+                        </div>
+
+                        <div id="login-error" class="hidden text-red-500 text-sm text-center p-3 bg-red-50 rounded-lg"></div>
+
+                        <button
+                            type="submit"
+                            class="w-full px-4 py-3 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-colors"
+                        >
+                            Iniciar Sesión
+                        </button>
+                    </form>
+
+                    <div class="mt-6 text-center">
+                        <p class="text-sm text-gray-600">
+                            ¿No tienes cuenta?
+                            <button id="show-register" class="text-primary-600 hover:text-primary-700 font-medium">
+                                Regístrate aquí
+                            </button>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <div id="register-container" class="bg-white rounded-lg shadow-xl p-8 hidden">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-gray-900">Crear Cuenta</h2>
+                        <p class="text-gray-600 mt-2">Comienza a gestionar tus proyectos</p>
+                    </div>
+
+                    <form id="register-form" class="space-y-6 relative z-10">
+                        <div class="accent-line-yellow pl-4">
+                            <label for="register-email" class="block text-xs font-bold text-apple-700 mb-2 uppercase tracking-wider">Email</label>
+                            <input
+                                type="email"
+                                id="register-email"
+                                name="email"
+                                required
+                                class="w-full px-4 py-3.5 bg-apple-100 border-2 border-transparent bauhaus-square focus:outline-none focus:border-bauhaus-yellow focus:bg-white font-medium text-apple-900"
+                                placeholder="tu@email.com"
+                            >
+                        </div>
+
+                        <div class="accent-line-blue pl-4">
+                            <label for="register-password" class="block text-xs font-bold text-apple-700 mb-2 uppercase tracking-wider">Contraseña</label>
+                            <input
+                                type="password"
+                                id="register-password"
+                                name="password"
+                                required
+                                minlength="6"
+                                class="w-full px-4 py-3.5 bg-apple-100 border-2 border-transparent bauhaus-square focus:outline-none focus:border-bauhaus-blue focus:bg-white font-medium text-apple-900"
+                                placeholder="••••••••"
+                            >
+                            <p class="text-xs text-apple-500 mt-2 font-medium">Mínimo 6 caracteres</p>
+                        </div>
+
+                        <div class="accent-line-red pl-4">
+                            <label for="register-password-confirm" class="block text-xs font-bold text-apple-700 mb-2 uppercase tracking-wider">Confirmar Contraseña</label>
+                            <input
+                                type="password"
+                                id="register-password-confirm"
+                                name="password-confirm"
+                                required
+                                minlength="6"
+                                class="w-full px-4 py-3.5 bg-apple-100 border-2 border-transparent bauhaus-square focus:outline-none focus:border-bauhaus-red focus:bg-white font-medium text-apple-900"
+                                placeholder="••••••••"
+                            >
+                        </div>
+
+                        <div id="register-error" class="hidden text-bauhaus-red text-sm text-center p-4 bg-red-50 border-l-4 border-bauhaus-red bauhaus-square font-medium"></div>
+
+                        <button
+                            type="submit"
+                            class="w-full px-6 py-4 bg-apple-900 text-white font-bold bauhaus-square hover:bg-bauhaus-red relative overflow-hidden group uppercase tracking-wider text-sm"
+                        >
+                            <span class="relative z-10">Crear Cuenta</span>
+                            <div class="absolute inset-0 bg-gradient-to-r from-bauhaus-red to-bauhaus-yellow transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+                        </button>
+                    </form>
+
+                    <div class="mt-6 text-center">
+                        <p class="text-sm text-gray-600">
+                            ¿Ya tienes cuenta?
+                            <button id="show-login" class="text-primary-600 hover:text-primary-700 font-medium">
+                                Inicia sesión aquí
+                            </button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard View (Projects List) - Bauhaus Style -->
+        <div id="dashboard-view" class="hidden">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+                <!-- Header with Geometric Elements -->
+                <div class="flex items-center justify-between mb-12 relative">
+                    <div class="flex items-center gap-4">
+                        <div class="flex gap-2">
+                            <div class="w-3 h-3 bg-bauhaus-red bauhaus-circle"></div>
+                            <div class="w-3 h-3 bg-bauhaus-blue bauhaus-square"></div>
+                            <div class="w-3 h-3 bg-bauhaus-yellow bauhaus-circle"></div>
+                        </div>
+                        <h2 class="text-5xl font-black text-apple-900 tracking-tight">MIS<span class="text-bauhaus-red">.</span>PROYECTOS</h2>
+                    </div>
+                    <button id="create-project-btn" class="px-8 py-4 bg-bauhaus-blue text-white font-bold bauhaus-square hover:bg-bauhaus-red transition-all flex items-center gap-3 uppercase tracking-wider bauhaus-shadow-sm hover:translate-x-1 hover:translate-y-1 hover:shadow-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                            <path stroke-linecap="square" stroke-linejoin="miter" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                        <span class="text-sm">Nuevo Proyecto</span>
+                    </button>
+                </div>
+
+                <!-- Loading State -->
+                <div id="projects-loading" class="text-center py-12">
+                    <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-gray-300 border-t-primary-600"></div>
+                    <p class="text-gray-600 mt-4">Cargando proyectos...</p>
+                </div>
+
+                <!-- Empty State -->
+                <div id="projects-empty" class="hidden text-center py-12">
+                    <svg class="mx-auto h-24 w-24 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path>
+                    </svg>
+                    <h3 class="mt-4 text-xl font-medium text-gray-900">No hay proyectos</h3>
+                    <p class="mt-2 text-gray-600">Comienza creando tu primer proyecto</p>
+                </div>
+
+                <!-- Projects Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Projects will be rendered here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Detail View (Tasks List) -->
+        <div id="project-detail-view" class="hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="mb-6">
+                    <button id="back-to-projects" class="text-primary-600 hover:text-primary-700 font-medium flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        Volver a proyectos
+                    </button>
+                </div>
+
+                <!-- Project Header -->
+                <div id="project-header" class="bg-white rounded-lg shadow-md p-6 mb-8">
+                    <!-- Project details will be rendered here -->
+                </div>
+
+                <!-- Tasks Section -->
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900">Tareas</h3>
+                    <button id="create-task-btn" class="px-6 py-3 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700 transition-colors flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                        Nueva Tarea
+                    </button>
+                </div>
+
+                <!-- Tasks Loading -->
+                <div id="tasks-loading" class="text-center py-12">
+                    <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-gray-300 border-t-primary-600"></div>
+                    <p class="text-gray-600 mt-4">Cargando tareas...</p>
+                </div>
+
+                <!-- Tasks Empty -->
+                <div id="tasks-empty" class="hidden text-center py-12 bg-white rounded-lg shadow-md">
+                    <svg class="mx-auto h-24 w-24 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                    </svg>
+                    <h3 class="mt-4 text-xl font-medium text-gray-900">No hay tareas</h3>
+                    <p class="mt-2 text-gray-600">Comienza creando tu primera tarea</p>
+                </div>
+
+                <!-- Tasks List -->
+                <div id="tasks-list" class="space-y-4">
+                    <!-- Tasks will be rendered here -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modal-container"></div>
+
+    <!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- App JavaScript (Module) -->
+    <script type="module" src="./js/main.js"></script>
+
+</body>
+</html>

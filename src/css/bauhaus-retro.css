@@ -1,0 +1,721 @@
+/* ==============================================
+   BAUHAUS RETROFUTURISTIC DESIGN SYSTEM
+   Apple Elegance meets 1950s-60s Bauhaus
+   ============================================== */
+
+/* ============================================== */
+/* ROOT VARIABLES - BAUHAUS COLOR PALETTE */
+/* ============================================== */
+
+:root {
+    /* Bauhaus Primary Colors */
+    --bauhaus-red: #E63946;
+    --bauhaus-blue: #457B9D;
+    --bauhaus-yellow: #F1C40F;
+    --bauhaus-black: #1D1D1F;
+    --bauhaus-white: #F8F9FA;
+
+    /* Apple-style Grays */
+    --apple-50: #FAFAFA;
+    --apple-100: #F5F5F7;
+    --apple-200: #E8E8ED;
+    --apple-300: #D2D2D7;
+    --apple-400: #AEAEB2;
+    --apple-500: #86868B;
+    --apple-600: #6E6E73;
+    --apple-700: #515154;
+    --apple-800: #1D1D1F;
+    --apple-900: #000000;
+
+    /* Spacing */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+
+    /* Typography */
+    --font-display: 'Space Grotesk', 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    /* Transitions */
+    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================== */
+/* BASE STYLES */
+/* ============================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, var(--bauhaus-white) 0%, var(--apple-200) 100%);
+    color: var(--apple-800);
+    letter-spacing: -0.011em;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Retro Grid Background */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--bauhaus-blue) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bauhaus-blue) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ============================================== */
+/* TYPOGRAPHY - BAUHAUS STYLE */
+/* ============================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    color: var(--apple-900);
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* ============================================== */
+/* GEOMETRIC SHAPES - BAUHAUS ELEMENTS */
+/* ============================================== */
+
+.bauhaus-circle {
+    border-radius: 50%;
+}
+
+.bauhaus-square {
+    border-radius: 0 !important;
+}
+
+.bauhaus-triangle {
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+/* Geometric Accent Lines */
+.accent-line-red {
+    border-left: 4px solid var(--bauhaus-red);
+    padding-left: var(--space-lg);
+}
+
+.accent-line-blue {
+    border-left: 4px solid var(--bauhaus-blue);
+    padding-left: var(--space-lg);
+}
+
+.accent-line-yellow {
+    border-left: 4px solid var(--bauhaus-yellow);
+    padding-left: var(--space-lg);
+}
+
+.accent-top-red {
+    border-top: 4px solid var(--bauhaus-red);
+    padding-top: var(--space-lg);
+}
+
+.accent-top-blue {
+    border-top: 4px solid var(--bauhaus-blue);
+    padding-top: var(--space-lg);
+}
+
+.accent-top-yellow {
+    border-top: 4px solid var(--bauhaus-yellow);
+    padding-top: var(--space-lg);
+}
+
+/* ============================================== */
+/* BAUHAUS SHADOWS - GEOMETRIC LAYERING */
+/* ============================================== */
+
+.bauhaus-shadow {
+    box-shadow:
+        8px 8px 0px rgba(69, 123, 157, 0.2),
+        16px 16px 0px rgba(230, 57, 70, 0.1);
+}
+
+.bauhaus-shadow-sm {
+    box-shadow: 4px 4px 0px rgba(69, 123, 157, 0.25);
+}
+
+.bauhaus-shadow-lg {
+    box-shadow:
+        12px 12px 0px rgba(69, 123, 157, 0.2),
+        24px 24px 0px rgba(230, 57, 70, 0.08),
+        36px 36px 0px rgba(241, 196, 15, 0.05);
+}
+
+.bauhaus-shadow-hover {
+    transition: all var(--transition-base);
+}
+
+.bauhaus-shadow-hover:hover {
+    transform: translate(-2px, -2px);
+    box-shadow:
+        10px 10px 0px rgba(69, 123, 157, 0.25),
+        20px 20px 0px rgba(230, 57, 70, 0.12);
+}
+
+/* ============================================== */
+/* APPLE-STYLE BLUR EFFECTS */
+/* ============================================== */
+
+.apple-blur {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background-color: rgba(248, 249, 250, 0.85);
+}
+
+.apple-glass {
+    backdrop-filter: blur(30px) brightness(110%);
+    -webkit-backdrop-filter: blur(30px) brightness(110%);
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================== */
+/* BUTTONS - BAUHAUS RETROFUTURISTIC */
+/* ============================================== */
+
+.btn-bauhaus {
+    position: relative;
+    padding: 1rem 2rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all var(--transition-base);
+}
+
+.btn-bauhaus::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2));
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.btn-bauhaus:hover::before {
+    opacity: 1;
+}
+
+.btn-bauhaus-primary {
+    background-color: var(--bauhaus-blue);
+    color: white;
+}
+
+.btn-bauhaus-primary:hover {
+    background-color: var(--bauhaus-red);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0px var(--apple-800);
+}
+
+.btn-bauhaus-secondary {
+    background-color: var(--bauhaus-yellow);
+    color: var(--apple-900);
+}
+
+.btn-bauhaus-secondary:hover {
+    background-color: var(--bauhaus-red);
+    color: white;
+}
+
+.btn-bauhaus-dark {
+    background-color: var(--apple-900);
+    color: white;
+}
+
+.btn-bauhaus-dark:hover {
+    background-color: var(--bauhaus-red);
+}
+
+/* ============================================== */
+/* CARDS - RETROFUTURISTIC STYLE */
+/* ============================================== */
+
+.card-bauhaus {
+    background: white;
+    border: 2px solid var(--apple-200);
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-base);
+}
+
+.card-bauhaus::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--bauhaus-red), var(--bauhaus-blue), var(--bauhaus-yellow));
+}
+
+.card-bauhaus:hover {
+    transform: translate(-4px, -4px);
+    border-color: var(--apple-400);
+}
+
+.card-bauhaus:hover .card-shadow {
+    box-shadow: 8px 8px 0px var(--bauhaus-blue);
+}
+
+/* Card with Geometric Corner */
+.card-corner-accent::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60px;
+    height: 60px;
+    background: var(--bauhaus-yellow);
+    clip-path: polygon(100% 0, 100% 100%, 0 0);
+}
+
+/* ============================================== */
+/* FORMS - MINIMALIST BAUHAUS */
+/* ============================================== */
+
+.form-bauhaus input[type="text"],
+.form-bauhaus input[type="email"],
+.form-bauhaus input[type="password"],
+.form-bauhaus input[type="date"],
+.form-bauhaus textarea,
+.form-bauhaus select {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    background-color: var(--apple-100);
+    border: 2px solid transparent;
+    color: var(--apple-900);
+    transition: all var(--transition-base);
+}
+
+.form-bauhaus input:focus,
+.form-bauhaus textarea:focus,
+.form-bauhaus select:focus {
+    outline: none;
+    background-color: white;
+    border-color: var(--bauhaus-blue);
+    box-shadow: 4px 4px 0px rgba(69, 123, 157, 0.15);
+    transform: translate(-2px, -2px);
+}
+
+.form-bauhaus label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--apple-700);
+    margin-bottom: 0.5rem;
+}
+
+/* ============================================== */
+/* BADGES - STATUS & PRIORITY */
+/* ============================================== */
+
+.badge-bauhaus {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border: 2px solid;
+}
+
+.badge-bauhaus::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* Status Badges */
+.badge-active {
+    background-color: rgba(69, 123, 157, 0.1);
+    border-color: var(--bauhaus-blue);
+    color: var(--bauhaus-blue);
+}
+
+.badge-active::before {
+    background-color: var(--bauhaus-blue);
+}
+
+.badge-completed {
+    background-color: rgba(72, 187, 120, 0.1);
+    border-color: #48BB78;
+    color: #2F855A;
+}
+
+.badge-completed::before {
+    background-color: #48BB78;
+}
+
+.badge-in-progress {
+    background-color: rgba(241, 196, 15, 0.1);
+    border-color: var(--bauhaus-yellow);
+    color: #B7950B;
+}
+
+.badge-in-progress::before {
+    background-color: var(--bauhaus-yellow);
+}
+
+.badge-cancelled {
+    background-color: rgba(230, 57, 70, 0.1);
+    border-color: var(--bauhaus-red);
+    color: var(--bauhaus-red);
+}
+
+.badge-cancelled::before {
+    background-color: var(--bauhaus-red);
+}
+
+/* Priority Badges */
+.badge-critical {
+    background-color: rgba(230, 57, 70, 0.15);
+    border-color: var(--bauhaus-red);
+    color: var(--bauhaus-red);
+    font-weight: 900;
+}
+
+.badge-critical::before {
+    background-color: var(--bauhaus-red);
+    animation: pulse 2s infinite;
+}
+
+.badge-important {
+    background-color: rgba(241, 196, 15, 0.15);
+    border-color: var(--bauhaus-yellow);
+    color: #B7950B;
+}
+
+.badge-important::before {
+    background-color: var(--bauhaus-yellow);
+}
+
+.badge-normal {
+    background-color: rgba(134, 134, 139, 0.1);
+    border-color: var(--apple-400);
+    color: var(--apple-600);
+}
+
+.badge-normal::before {
+    background-color: var(--apple-500);
+}
+
+/* ============================================== */
+/* NAVBAR - APPLE STYLE WITH BAUHAUS ACCENTS */
+/* ============================================== */
+
+.navbar-bauhaus {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background-color: rgba(248, 249, 250, 0.85);
+    border-bottom: 2px solid var(--apple-200);
+}
+
+.navbar-bauhaus::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 33.33%;
+    height: 2px;
+    background: var(--bauhaus-red);
+    animation: navAccentSlide 8s infinite;
+}
+
+@keyframes navAccentSlide {
+    0%, 100% { left: 0; background: var(--bauhaus-red); }
+    33% { left: 33.33%; background: var(--bauhaus-blue); }
+    66% { left: 66.66%; background: var(--bauhaus-yellow); }
+}
+
+/* ============================================== */
+/* MODAL - BAUHAUS STYLE */
+/* ============================================== */
+
+.modal-bauhaus {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(29, 29, 31, 0.75);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn var(--transition-base);
+}
+
+.modal-content-bauhaus {
+    background: white;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp var(--transition-base);
+    border: 3px solid var(--apple-800);
+}
+
+.modal-content-bauhaus::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--bauhaus-red) 0%, var(--bauhaus-blue) 50%, var(--bauhaus-yellow) 100%);
+}
+
+/* ============================================== */
+/* ANIMATIONS */
+/* ============================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================== */
+/* SCROLLBAR - APPLE STYLE */
+/* ============================================== */
+
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--apple-100);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--apple-300);
+    border-radius: 6px;
+    border: 2px solid var(--apple-100);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--apple-500);
+}
+
+/* ============================================== */
+/* GEOMETRIC DECORATIONS */
+/* ============================================== */
+
+.geometric-corner {
+    position: relative;
+}
+
+.geometric-corner::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 20px;
+    height: 20px;
+    background: var(--bauhaus-red);
+    border-radius: 50%;
+}
+
+.geometric-corner::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    width: 20px;
+    height: 20px;
+    background: var(--bauhaus-yellow);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+/* ============================================== */
+/* LOADING STATES - BAUHAUS ANIMATION */
+/* ============================================== */
+
+.loading-bauhaus {
+    position: relative;
+    width: 60px;
+    height: 60px;
+}
+
+.loading-bauhaus::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--bauhaus-red);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+
+.loading-bauhaus::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--bauhaus-blue);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    animation: spin 2s linear infinite;
+}
+
+/* ============================================== */
+/* UTILITY CLASSES */
+/* ============================================== */
+
+.text-bauhaus-red {
+    color: var(--bauhaus-red);
+}
+
+.text-bauhaus-blue {
+    color: var(--bauhaus-blue);
+}
+
+.text-bauhaus-yellow {
+    color: var(--bauhaus-yellow);
+}
+
+.bg-bauhaus-red {
+    background-color: var(--bauhaus-red);
+}
+
+.bg-bauhaus-blue {
+    background-color: var(--bauhaus-blue);
+}
+
+.bg-bauhaus-yellow {
+    background-color: var(--bauhaus-yellow);
+}
+
+/* Hover States */
+.hover-lift {
+    transition: transform var(--transition-base);
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+}
+
+.hover-geometric:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0px var(--bauhaus-blue);
+}
+
+/* ============================================== */
+/* RESPONSIVE DESIGN */
+/* ============================================== */
+
+@media (max-width: 768px) {
+    :root {
+        --space-xl: 1.5rem;
+        --space-2xl: 2rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .bauhaus-shadow,
+    .bauhaus-shadow-lg {
+        box-shadow: 4px 4px 0px rgba(69, 123, 157, 0.2);
+    }
+
+    .card-bauhaus:hover {
+        transform: translate(-2px, -2px);
+    }
+}
+
+/* ============================================== */
+/* DARK MODE SUPPORT (OPTIONAL) */
+/* ============================================== */
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, var(--apple-900) 0%, var(--apple-800) 100%);
+        color: var(--apple-100);
+    }
+
+    .card-bauhaus {
+        background: var(--apple-800);
+        border-color: var(--apple-700);
+    }
+
+    .apple-blur {
+        background-color: rgba(29, 29, 31, 0.85);
+    }
+}
