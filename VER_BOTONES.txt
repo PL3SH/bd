@@ -1,0 +1,80 @@
+===================================
+🚀 CÓMO VER Y USAR LOS BOTONES
+===================================
+
+PASO 1: RECARGA DURA
+--------------------
+Presiona: Ctrl + Shift + Delete
+Selecciona: 'Imágenes y archivos en caché'
+Click: 'Borrar datos'
+Luego: F5 para recargar
+
+PASO 2: FORZAR BOTONES (DEBUG)
+-------------------------------
+1. Presiona F12 (abrir consola)
+2. Ve a la pestaña 'Console'
+3. Arrastra el archivo 'force-buttons.js' a la consola
+   O copia TODO su contenido y pégalo
+4. Presiona Enter
+5. Deberías ver mensajes verdes (✅)
+
+PASO 3: CREAR TU PRIMERA ETIQUETA
+----------------------------------
+1. En el Dashboard, busca el botón 'ETIQUETAS'
+2. Click en él
+3. Click en '+ Nueva Etiqueta'
+4. Llena:
+   - Nombre: 'Urgente'
+   - Color: Rojo (#EF4444)
+   - Descripción: 'Alta prioridad'
+5. Click en 'Crear Etiqueta'
+
+PASO 4: ASIGNAR ETIQUETA A PROYECTO
+------------------------------------
+1. Desde el Dashboard, click en un proyecto
+2. En el header verás botón 'Gestionar Etiquetas'
+3. Click ahí
+4. Selecciona las etiquetas que quieras
+5. Click en 'Guardar Selección'
+
+PASO 5: USAR CHECKLIST
+-----------------------
+1. En detalle de proyecto, cada tarea tiene un widget
+2. Escribe un item en el input
+3. Presiona Enter o click en 'Agregar'
+4. Marca/desmarca con el checkbox
+5. Edita/elimina con los iconos (al hacer hover)
+
+PASO 6: AGREGAR COMENTARIOS
+----------------------------
+1. Scroll hasta abajo en detalle de proyecto
+2. Verás el widget de comentarios
+3. Escribe en el textarea
+4. Click en 'Comentar'
+5. Puedes responder con el botón 'Responder'
+
+===================================
+🐛 SI NO VES LOS BOTONES
+===================================
+
+1. Verifica que estés autenticado
+2. Verifica que tengas al menos 1 proyecto
+3. Ejecuta force-buttons.js en la consola
+4. Mira los mensajes en consola (F12)
+5. Si dice 'Dashboard header no encontrado':
+   - No estás en el dashboard
+   - Navega al dashboard primero
+
+===================================
+📍 UBICACIÓN DE LOS BOTONES
+===================================
+
+Dashboard:
+  Botón 'ETIQUETAS' → Al lado de 'NUEVO PROYECTO'
+
+Detalle Proyecto:
+  Botón 'Gestionar Etiquetas' → En el header del proyecto
+  Widget Checklist → Dentro de cada tarjeta de tarea
+  Widget Comentarios → Al final de la página
+
+===================================

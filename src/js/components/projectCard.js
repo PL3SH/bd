@@ -6,6 +6,10 @@ import {
     getStatusBadgeClass,
     truncateText,
 } from "../utils/helpers.js";
+import { getProjectTags } from "../services/tags.js";
+import { renderTagList } from "./tagComponent.js";
+import { getProjectComments } from "../services/comments.js";
+import { renderCommentCount } from "./commentComponent.js";
 
 /**
  * Componente ProjectCard - Bauhaus Retrofuturistic Style
@@ -15,9 +19,9 @@ import {
 /**
  * Crear tarjeta de proyecto con estilo Bauhaus
  * @param {Object} project - Datos del proyecto
- * @returns {string} HTML de la tarjeta
+ * @returns {Promise<string>} HTML de la tarjeta
  */
-export const createProjectCard = (project) => {
+export const createProjectCard = async (project) => {
     const { id, name, description, start_date, end_date, status, created_at } =
         project;
 
@@ -36,6 +40,23 @@ export const createProjectCard = (project) => {
     ];
     const randomAccent =
         accentColors[Math.floor(Math.random() * accentColors.length)];
+
+    // Obtener tags del proyecto
+    let projectTags = [];
+    try {
+        projectTags = await getProjectTags(id);
+    } catch (error) {
+        console.error("Error al cargar tags del proyecto:", error);
+    }
+
+    // Obtener contador de comentarios del proyecto
+    let commentCount = 0;
+    try {
+        const comments = await getProjectComments(id, false);
+        commentCount = comments ? comments.length : 0;
+    } catch (error) {
+        console.error("Error al cargar comentarios del proyecto:", error);
+    }
 
     return `
         <div class="bg-white border-2 border-gray-200 p-6 relative overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer group"
@@ -110,19 +131,47 @@ export const createProjectCard = (project) => {
                         : ""
                 }
 
+                <!-- Tags Section -->
+                ${
+                    projectTags && projectTags.length > 0
+                        ? `
+                    <div class="mb-4 pb-4 border-b-2 border-gray-200">
+                        <div class="flex items-center gap-2 mb-2">
+                            <svg class="w-4 h-4" style="color: ${randomAccent.color};" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                            </svg>
+                            <span class="text-xs font-bold text-gray-700 uppercase tracking-wider">Etiquetas</span>
+                        </div>
+                        ${renderTagList(projectTags, { size: "sm", removable: false })}
+                    </div>
+                `
+                        : ""
+                }
+
                 <!-- Footer Actions -->
                 <div class="flex items-center justify-between pt-4 border-t-2 border-gray-200">
-                    <button
-                        class="flex items-center gap-2 text-sm font-bold text-gray-900 hover:text-blue-600  uppercase tracking-wider group-hover:translate-x-1 transition-transform"
-                        onclick="window.viewProjectDetails(${id}); event.stopPropagation();"
-                        title="Ver detalles"
-                    >
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
-                            <rect x="3" y="3" width="18" height="18" stroke="currentColor" fill="none"/>
-                            <path d="M9 12 L12 12 L12 9" stroke="currentColor"/>
-                        </svg>
-                        <span>Ver</span>
-                    </button>
+                    <div class="flex items-center gap-3">
+                        <button
+                            class="flex items-center gap-2 text-sm font-bold text-gray-900 hover:text-blue-600 uppercase tracking-wider group-hover:translate-x-1 transition-transform"
+                            onclick="window.viewProjectDetails(${id}); event.stopPropagation();"
+                            title="Ver detalles"
+                        >
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                                <rect x="3" y="3" width="18" height="18" stroke="currentColor" fill="none"/>
+                                <path d="M9 12 L12 12 L12 9" stroke="currentColor"/>
+                            </svg>
+                            <span>Ver</span>
+                        </button>
+
+                        <!-- Comment Count -->
+                        ${
+                            commentCount > 0
+                                ? `
+                            ${renderCommentCount(commentCount, { clickable: false, showIcon: true })}
+                        `
+                                : ""
+                        }
+                    </div>
 
                     <div class="flex items-center gap-2">
                         <button
@@ -165,7 +214,7 @@ export const createProjectCard = (project) => {
  * @param {Array} projects - Array de proyectos
  * @param {HTMLElement} container - Contenedor donde renderizar
  */
-export const renderProjects = (projects, container) => {
+export const renderProjects = async (projects, container) => {
     if (!container) return;
 
     if (!projects || projects.length === 0) {
@@ -173,10 +222,13 @@ export const renderProjects = (projects, container) => {
         return;
     }
 
-    const projectsHTML = projects
-        .map((project) => createProjectCard(project))
-        .join("");
-    container.innerHTML = projectsHTML;
+    // Renderizar proyectos de forma asíncrona
+    const projectCardsPromises = projects.map((project) =>
+        createProjectCard(project),
+    );
+    const projectsHTML = await Promise.all(projectCardsPromises);
+
+    container.innerHTML = projectsHTML.join("");
 
     // Agregar event listeners para hacer click en toda la tarjeta
     const cards = container.querySelectorAll("[data-project-id]");

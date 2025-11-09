@@ -11,6 +11,14 @@ import {
     getDaysRemaining,
 } from "../utils/helpers.js";
 
+// Importaciones para las nuevas funcionalidades
+import { getTaskTags } from "../services/tags.js";
+import { renderTagList } from "./tagComponent.js";
+import { getChecklistItems } from "../services/checklists.js";
+import { renderCompactProgress } from "./checklistComponent.js";
+import { getTaskComments } from "../services/comments.js";
+import { renderCommentCount } from "./commentComponent.js";
+
 /**
  * Componente TaskCard - Bauhaus Retrofuturistic Style
  * Renderiza una tarjeta de tarea con diseño Bauhaus de los 50-60
@@ -19,9 +27,9 @@ import {
 /**
  * Crear tarjeta de tarea con estilo Bauhaus
  * @param {Object} task - Datos de la tarea
- * @returns {string} HTML de la tarjeta
+ * @returns {Promise<string>} HTML de la tarjeta
  */
-export const createTaskCard = (task) => {
+export const createTaskCard = async (task) => {
     const { id, name, description, due_date, priority, status, created_at } =
         task;
 
@@ -49,6 +57,40 @@ export const createTaskCard = (task) => {
         irrelevant: { color: "#AEAEB2", name: "gray" },
     };
     const accentColor = priorityColors[priority] || priorityColors["normal"];
+
+    // Obtener tags de la tarea
+    let taskTags = [];
+    try {
+        taskTags = await getTaskTags(id);
+    } catch (error) {
+        console.error("Error al cargar tags de la tarea:", error);
+    }
+
+    // Obtener progreso del checklist
+    let checklistProgress = null;
+    let hasChecklist = false;
+    try {
+        const items = await getChecklistItems(id);
+        if (items && items.length > 0) {
+            hasChecklist = true;
+            const completed = items.filter((item) => item.is_completed).length;
+            const total = items.length;
+            const percentage =
+                total > 0 ? Math.round((completed / total) * 100) : 0;
+            checklistProgress = { completed, total, percentage };
+        }
+    } catch (error) {
+        console.error("Error al cargar checklist de la tarea:", error);
+    }
+
+    // Obtener contador de comentarios
+    let commentCount = 0;
+    try {
+        const comments = await getTaskComments(id, false);
+        commentCount = comments ? comments.length : 0;
+    } catch (error) {
+        console.error("Error al cargar comentarios de la tarea:", error);
+    }
 
     return `
         <div class="bg-white border-2 border-gray-200 p-6 relative overflow-hidden hover:shadow-xl transition-all duration-300 ${isOverdue ? "border-l-4" : ""} ${isCompleted ? "opacity-75" : ""}"
@@ -110,6 +152,43 @@ export const createTaskCard = (task) => {
                     </p>
                 </div>
 
+                <!-- Tags Section -->
+                ${
+                    taskTags && taskTags.length > 0
+                        ? `
+                    <div class="mb-4 pb-4 border-b-2 border-gray-200">
+                        <div class="flex items-center gap-2 mb-2">
+                            <svg class="w-4 h-4" style="color: ${accentColor.color};" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                            </svg>
+                            <span class="text-xs font-bold text-gray-700 uppercase tracking-wider">Etiquetas</span>
+                        </div>
+                        ${renderTagList(taskTags, { size: "sm", removable: false })}
+                    </div>
+                `
+                        : ""
+                }
+
+                <!-- Checklist Progress Section -->
+                ${
+                    hasChecklist && checklistProgress
+                        ? `
+                    <div class="mb-4 pb-4 border-b-2 border-gray-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4" style="color: ${accentColor.color};" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                                </svg>
+                                <span class="text-xs font-bold text-gray-700 uppercase tracking-wider">Checklist</span>
+                            </div>
+                            <span class="text-xs font-bold text-gray-700">${checklistProgress.completed}/${checklistProgress.total}</span>
+                        </div>
+                        ${renderCompactProgress(checklistProgress, { showPercentage: true, color: accentColor.color })}
+                    </div>
+                `
+                        : ""
+                }
+
                 <!-- Due Date -->
                 ${
                     due_date
@@ -130,32 +209,43 @@ export const createTaskCard = (task) => {
 
                 <!-- Footer Actions -->
                 <div class="flex items-center justify-between pt-4 border-t-2 border-gray-200">
-                    ${
-                        status !== "completed"
-                            ? `
-                        <button
-                            class="flex items-center gap-2 px-4 py-2 bg-green-500 text-white font-bold text-xs uppercase tracking-wider hover:bg-yellow-400 hover:text-gray-900 transition-all"
-                            onclick="window.completeTask(${id}); event.stopPropagation();"
-                            title="Marcar como completada"
-                            style="border-radius: 0;"
-                        >
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
-                                <path stroke-linecap="square" stroke-linejoin="miter" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            <span>Completar</span>
-                        </button>
-                    `
-                            : `
-                        <div class="flex items-center gap-2 text-green-600 font-bold text-xs uppercase tracking-wider">
-                            <div class="w-6 h-6 bg-green-500 flex items-center justify-center" style="border-radius: 50%;">
-                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                    <div class="flex items-center gap-3">
+                        ${
+                            status !== "completed"
+                                ? `
+                            <button
+                                class="flex items-center gap-2 px-4 py-2 bg-green-500 text-white font-bold text-xs uppercase tracking-wider hover:bg-yellow-400 hover:text-gray-900 transition-all"
+                                onclick="window.completeTask(${id}); event.stopPropagation();"
+                                title="Marcar como completada"
+                                style="border-radius: 0;"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
                                     <path stroke-linecap="square" stroke-linejoin="miter" d="M5 13l4 4L19 7"></path>
                                 </svg>
+                                <span>Completar</span>
+                            </button>
+                        `
+                                : `
+                            <div class="flex items-center gap-2 text-green-600 font-bold text-xs uppercase tracking-wider">
+                                <div class="w-6 h-6 bg-green-500 flex items-center justify-center" style="border-radius: 50%;">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                                        <path stroke-linecap="square" stroke-linejoin="miter" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span>Completada</span>
                             </div>
-                            <span>Completada</span>
-                        </div>
-                    `
-                    }
+                        `
+                        }
+
+                        <!-- Comment Count -->
+                        ${
+                            commentCount > 0
+                                ? `
+                            ${renderCommentCount(commentCount, { clickable: false, showIcon: true })}
+                        `
+                                : ""
+                        }
+                    </div>
 
                     <div class="flex items-center gap-2">
                         <button
@@ -197,7 +287,7 @@ export const createTaskCard = (task) => {
  * @param {Array} tasks - Array de tareas
  * @param {HTMLElement} container - Contenedor donde renderizar
  */
-export const renderTasks = (tasks, container) => {
+export const renderTasks = async (tasks, container) => {
     if (!container) return;
 
     if (!tasks || tasks.length === 0) {
@@ -205,8 +295,11 @@ export const renderTasks = (tasks, container) => {
         return;
     }
 
-    const tasksHTML = tasks.map((task) => createTaskCard(task)).join("");
-    container.innerHTML = tasksHTML;
+    // Renderizar tareas de forma asíncrona
+    const taskCardsPromises = tasks.map((task) => createTaskCard(task));
+    const tasksHTML = await Promise.all(taskCardsPromises);
+
+    container.innerHTML = tasksHTML.join("");
 };
 
 /**

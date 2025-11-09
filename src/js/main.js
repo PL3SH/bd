@@ -18,10 +18,29 @@ import {
 } from "./utils/helpers.js";
 import { renderProjects } from "./components/projectCard.js";
 import { renderTasks } from "./components/taskCard.js";
-import { initDashboardView } from "./views/dashboardView.js";
+import {
+    initDashboardView,
+    addTagManagementButton,
+} from "./views/dashboardView.js";
 import { initProjectDetailView } from "./views/projectDetailView.js";
 import { showProjectModal } from "./views/projectModal.js";
 import { showTaskModal } from "./views/taskModal.js";
+
+// Nuevas importaciones - Fase 1 Expansión
+import * as TagsService from "./services/tags.js";
+import * as ChecklistService from "./services/checklists.js";
+import * as CommentsService from "./services/comments.js";
+import {
+    showTagManagementModal,
+    showTagSelectorModal,
+} from "./views/tagModal.js";
+import { renderTaskChecklist } from "./views/checklistView.js";
+import { renderComments } from "./views/commentsView.js";
+import { renderTagList } from "./components/tagComponent.js";
+import { renderCompactProgress } from "./components/checklistComponent.js";
+import { renderCommentCount } from "./components/commentComponent.js";
+import { renderChecklistWidget } from "./widgets/checklistWidget.js";
+import { renderCommentsWidget } from "./widgets/commentsWidget.js";
 
 /**
  * Estado global de la aplicación
@@ -95,6 +114,9 @@ const loadDashboard = async () => {
             const elements = UI.getElements();
             renderProjects(result.data, elements.projectsGrid);
         }
+
+        // Agregar botón de gestión de tags
+        addTagManagementButton();
     } else {
         UI.hideProjectsLoading();
         showToast(result.error || "Error al cargar proyectos", "error");
@@ -119,7 +141,6 @@ const viewProjectDetails = async (projectId) => {
 
     // Mostrar vista de detalle
     UI.showProjectDetailView();
-    UI.showTasksLoading();
 
     // Renderizar header del proyecto
     const elements = UI.getElements();
@@ -127,22 +148,8 @@ const viewProjectDetails = async (projectId) => {
         elements.projectHeader.innerHTML = createProjectHeader(project);
     }
 
-    // Cargar tareas del proyecto
-    const result = await TasksService.getTasksByProject(projectId);
-
-    if (result.success) {
-        appState.tasks = result.data;
-
-        if (result.data.length === 0) {
-            UI.showTasksEmpty();
-        } else {
-            UI.hideTasksLoading();
-            renderTasks(result.data, elements.tasksList);
-        }
-    } else {
-        UI.hideTasksLoading();
-        showToast(result.error || "Error al cargar tareas", "error");
-    }
+    // Inicializar la vista completa (carga tareas, checklists, comentarios, etc.)
+    await initProjectDetailView(projectId);
 };
 
 /**
@@ -358,6 +365,14 @@ window.backToProjects = backToProjects;
 window.loadDashboard = loadDashboard;
 window.appState = appState;
 window.HelpersModule = Helpers;
+
+// Exponer funciones de nuevas vistas globalmente
+window.showTagManagementModal = showTagManagementModal;
+window.showTagSelectorModal = showTagSelectorModal;
+window.renderTaskChecklist = renderTaskChecklist;
+window.renderComments = renderComments;
+window.renderChecklistWidget = renderChecklistWidget;
+window.renderCommentsWidget = renderCommentsWidget;
 
 // Cerrar modal (handler global)
 window.closeModalHandler = () => {

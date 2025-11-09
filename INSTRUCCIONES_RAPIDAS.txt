@@ -1,0 +1,59 @@
+🚀 INSTRUCCIONES RÁPIDAS - VER LOS CAMBIOS
+==========================================
+
+⚠️ PROBLEMA: No ves botones ni tags en las vistas
+
+✅ SOLUCIÓN (3 pasos):
+
+1️⃣ RECARGA EL SERVIDOR
+   - Cierra el servidor (Ctrl+C en la terminal)
+   - Ejecuta: npm run dev
+   - Abre: http://localhost:3001 (o el puerto que indique)
+
+2️⃣ LIMPIA CACHÉ DEL NAVEGADOR
+   - Presiona: Ctrl + Shift + R (o Cmd + Shift + R en Mac)
+   - O cierra el navegador y vuelve a abrir
+
+3️⃣ CREA DATOS DE PRUEBA
+   - Ve a Supabase → SQL Editor
+   - Ejecuta: DATOS_PRUEBA.sql
+   - IMPORTANTE: Cambia los IDs (1, 2, etc.) por tus IDs reales
+   - Para ver tus IDs:
+     SELECT id, name FROM projects;
+     SELECT id, name FROM tasks;
+
+📊 QUÉ DEBERÍAS VER:
+
+Dashboard:
+  ✅ Botón "ETIQUETAS" al lado de "NUEVO PROYECTO"
+  ✅ Tags de colores en tarjetas de proyecto
+  ✅ Contador 💬 3 en tarjetas (si hay comentarios)
+
+Detalle de Proyecto:
+  ✅ Tags del proyecto arriba
+  ✅ Botón "Etiquetas" en el header
+  ✅ Widget de checklist en cada tarea (input + items)
+  ✅ Widget de comentarios abajo (textarea + lista)
+  ✅ Contador de comentarios en tarjetas de tarea
+
+🐛 SI AÚN NO VES NADA:
+
+1. Abre consola (F12) → busca errores rojos
+2. Verifica que tengas proyectos y tareas creados
+3. Ejecuta en consola:
+   console.log(document.querySelector('#dashboard-view'))
+   console.log(document.querySelector('.manage-all-tags-btn'))
+
+4. Si ves "null", el problema es que:
+   - No estás en la vista correcta
+   - O el botón no se creó
+
+💡 FORZAR RECREACIÓN DEL BOTÓN:
+
+En la consola del navegador ejecuta:
+
+
+O ejecuta este código directamente:
+
+
+📞 Si sigue sin funcionar, avísame qué ves en consola.
